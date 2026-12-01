@@ -1,6 +1,7 @@
 package network
 
 import (
+	"errors"
 	"sync"
 
 	"github.com/sagernet/sing/common/buf"
@@ -54,4 +55,8 @@ func ReleaseMultiPacketBuffer(packetBuffers []*PacketBuffer) {
 		}
 		PutPacketBuffer(packet)
 	}
+}
+
+func IsPacketTooBig(err error) bool {
+	return errors.Is(err, ErrPacketTooBig)
 }
